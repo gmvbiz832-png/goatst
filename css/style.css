@@ -251,9 +251,12 @@ section{padding:clamp(64px,10vw,128px) 0}
 .poster .eyebrow{color:#1a0f0a}
 .poster .lead{color:#3a1a0e}
 .marquee{background:#1a0f0a;color:var(--chili);overflow:hidden;white-space:nowrap;padding:16px 0;margin-bottom:clamp(48px,8vw,96px);transform:rotate(-1.2deg) scale(1.03)}
-.marquee div{display:inline-block;animation:slide 38s linear infinite;font:italic 500 clamp(1.4rem,3vw,2.2rem)/1 var(--serif)}
-.marquee i{font-style:normal;margin:0 .7em;color:var(--cream)}
-@keyframes slide{to{transform:translateX(-50%)}}
+.marquee div{display:inline-block;will-change:transform;backface-visibility:hidden;animation:slide 38s linear infinite;font:italic 500 clamp(1.4rem,3vw,2.2rem)/1 var(--serif)}
+.marquee i{font-style:normal;margin:0 1em;color:var(--cream)}
+@keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(max-width:700px){.marquee div{animation-duration:30s}}
+/* the strip keeps gliding, slowly, on phones set to reduce motion; without this it sits frozen */
+@media(prefers-reduced-motion:reduce){.marquee div{animation-duration:48s!important}}
 .collage{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,22vw,280px);gap:14px}
 .collage figure{margin:0;position:relative;overflow:visible;border-radius:var(--r)}
 .collage img{width:100%;height:100%;object-fit:cover;border-radius:inherit;border:3px solid #1a0f0a;transition:transform .5s var(--ease)}
